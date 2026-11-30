@@ -4,13 +4,41 @@
     box-sizing: border-box;
 }
 
+/* dark theme default */
+:root {
+    --bg-color: #0d0d0d;
+    --surface-color: #242424;
+    --menu-color: #171717;
+    --text-color: #ffffff;
+    --muted-color: #a0a0a0;
+    --accent-color: #c5a46d;
+    --about-bg: maroon;
+    --about-text: #f0f0f0;
+    --border-color: #333333;
+    --name-color: maroon;
+}
+
+/* light theme */
+body.light-theme {
+    --bg-color: #f5f5f5;
+    --surface-color: #ffffff;
+    --menu-color: #ffffff;
+    --text-color: #171717;
+    --muted-color: #555555;
+    --accent-color: #8b4513;
+    --about-bg: #eadada;
+    --about-text: #333333;
+    --border-color: #dddddd;
+    --name-color: maroon;
+}
+
 html{
     scroll-behavior: smooth;
 }
 
 body{
-    background: #0d0d0d;
-    color: #fff;
+    background: var(--bg-color);
+    color: var(--text-color);
     font-family: Arial, sans-serif;
 }
 
@@ -21,14 +49,14 @@ body{
     position: relative;
     padding: 25px 7%;
     width: 100%;
-    background: #242424;
+    background: var(--surface-color);
 }
 
 .logo {
     font-size: 40px;
     font-weight: 800;
     text-decoration: none;
-    color: #fff;
+    color: var(--text-color);
     text-transform: uppercase;
     letter-spacing: -1px;
     font-family: 'Londrina Solid', cursive;
@@ -44,8 +72,8 @@ body{
     padding: 25px;
     gap: 25px;
 
-    background: #171717;
-    border: 1px solid #333;
+    background: var(--menu-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
 
     z-index: 1000;
@@ -53,7 +81,7 @@ body{
 
 .navbar nav a {
     text-decoration: none;
-    color: #a0a0a0;
+    color: var(--muted-color);
     text-transform: uppercase;
     font-size: 12px;
     font-weight: 500;
@@ -63,7 +91,7 @@ body{
 }
 
 .navbar nav a:hover {
-    color: #c5a46d;
+    color: var(--accent-color);
     transform: scale(1.1);
 }
 
@@ -71,6 +99,12 @@ body{
     display: flex;
     flex-direction: column;
     animation: menuSlide 0.25s ease forwards;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
 @keyframes menuSlide {
@@ -135,7 +169,7 @@ body{
     display: flex;
     align-items: center;
     gap: 70px;
-    background-color: maroon;
+    background-color: var(--about-bg);
 }
 
 .about-image, .about-text {
@@ -155,12 +189,12 @@ body{
 
 .about-text p {
     line-height: 1.8;
-    color: #f0f0f0;
+    color: var(--about-text);
 }
 
 .contact {
-    background: #242424;
-    color: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     padding: 100px 7%;
 }
 
@@ -174,6 +208,7 @@ footer {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
+    color: var(--text-color);
 }
 
 footer a {
@@ -182,7 +217,7 @@ footer a {
 }
 
 .myname {
-    color: maroon;
+    color: var(--name-color);
 }
 
 .hero,
@@ -243,8 +278,8 @@ footer a {
     }
 
     .project-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 25px;
     }
 
     .project {
@@ -289,21 +324,23 @@ footer a {
 }
    
 .hamburger {
-    display: flex !important;
+    display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 6px;
     background: none;
     border: none;
     cursor: pointer;
     padding: 10px;
-    z-index: 999;
+    z-index: 1001;
 }
 
 .hamburger span{
     display: block;
     width: 28px;
     height: 3px;
-    background-color: white;
+    background-color: var(--text-color);
 }
 
 @keyframes menuSlide {
@@ -316,4 +353,52 @@ footer a {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 8px;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 50px;
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+/* DARK THEME */
+body:not(.light-theme) .sun-icon {
+    display: inline-block;
+}
+
+body:not(.light-theme) .moon-icon {
+    display: none;
+}
+
+/* LIGHT THEME */
+body.light-theme .sun-icon {
+    display: none;
+}
+
+body.light-theme .moon-icon {
+    display: inline-block;
+}
+
+
+.theme-toggle {
+    color: #ffffff;
+}
+
+body.light-theme .theme-toggle {
+    color: #171717;
 }

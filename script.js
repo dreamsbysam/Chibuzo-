@@ -39,6 +39,32 @@ videos.forEach(video => {
     });
 });
 
+const themeToggle = document.getElementById("theme-toggle");
+
+// get the saved theme
+const savedTheme = localStorage.getItem("theme");
+
+// apply saved theme or use dark mode by default
+if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+} else {
+    document.body.classList.remove("light-theme");
+}
+
+// switch themes when button is clicked
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("light-theme");
+
+    // check which theme is currently active
+    if(document.body.classList.contains("light-theme")) {
+        localStorage.setItem("theme", "light");
+    } else {
+        localStorage.setItem("theme", "dark");
+    }
+
+});
+
 
 /*const videos = document.querySelectorAll(".preview-video");
 

@@ -14,25 +14,37 @@
     <link rel="shortcut icon" href="images/favicon (1)/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon (1)/apple-touch-icon.png" />
     <link rel="manifest" href="images/favicon (1)/site.webmanifest" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
     <title>Chibz Portfolio</title>
 </head>
 <body>
     <header class="navbar">
         <a href = "#work" class="logo">CHIBZ</a>
 
-        <button class="hamburger" id="hamburger"
-                aria-label="Open navigation"
-                aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
         <nav>
             <a href="#work">work</a>
             <a href="#about">about</a>
             <a href="#contact">contact</a>
         </nav> 
+        <div class="header-actions">
+            <button class="hamburger" id="hamburger"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <button class="theme-toggle" id="theme-toggle">
+                <span class="material-symbols-outlined moon-icon">
+                    dark_mode
+                </span>
+
+                <span class="material-symbols-outlined sun-icon">
+                    light_mode
+                </span>
+            </button>
+        </div>   
     </header>
 
     <main>
@@ -43,7 +55,6 @@
             </div>
 
             <div class="project-grid">
-
                 <div class="project">
                     <figure>
                         <video class="preview-video"
