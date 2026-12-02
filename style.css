@@ -12,7 +12,7 @@
     --text-color: #ffffff;
     --muted-color: #a0a0a0;
     --accent-color: #c5a46d;
-    --about-bg: maroon;
+    --about-bg: #9e9bb0;
     --about-text: #f0f0f0;
     --border-color: #333333;
     --name-color: maroon;
@@ -190,6 +190,10 @@ body{
 .about-text p {
     line-height: 1.8;
     color: var(--about-text);
+}
+
+.btl {
+    font-size: 2rem;
 }
 
 .contact {
@@ -401,4 +405,32 @@ body.light-theme .moon-icon {
 
 body.light-theme .theme-toggle {
     color: #171717;
+}
+
+.contact-button {
+    width: 120px;
+    height: 30px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.contact-button:hover{
+    transform: scale(1.15);
+}
+
+.name-button {
+    height: 25px;
+    width: 200px;
+    cursor: pointer;
+    border-radius: 12px;
+     transition: transform 0.3s ease;
+}
+
+.name-button:hover{
+    transform: scale(1.15);
+}
+
+.contact-button a{
+    text-decoration: none;
 }
