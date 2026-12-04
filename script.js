@@ -100,7 +100,7 @@ projectCards.forEach((project, index) => {
 
     project.style.setProperty(
         "--delay",
-        `${index * observer.15}s`
+        `${index * 0.15}s`
     );
 
     observer.observe(project);
