@@ -276,7 +276,7 @@ footer a {
     flex-direction: column;
     position: absolute;
     top: 75px;
-    right: 5;
+    right: 5%;
     width: 220px;
     padding: 25px;
     gap: 25px;
@@ -289,21 +289,27 @@ footer a {
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-15px);
 
     transition: opacity 0.3s ease,
                 transform 0.3s ease,
-                visibility 0.3s ease;
+                visibility 0s linear 0.35s;
     }
 
     .navbar nav.active {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
+
+        transition: 
+            opacity 0.35s ease,
+            transform 0.35s ease,
+            visibility 0s;
     }
 
     .navbar nav a {
-        transition: color 0.3s ease
+        transition: color 0.3s ease,
                     transform 0.3s ease;
     }
 
