@@ -66,7 +66,12 @@ themeToggle.addEventListener("click", function() {
 });
 
 
-const revealElements = document.querySelectorAll("section, .project, .logo, .navbar nav");
+const revealElements = document.querySelectorAll(
+    "section, .logo, .navbar nav");
+
+const projectCards = document.querySelectorAll(
+    ".project-grid .project"
+);
 
 const observer = new IntersectionObserver((entries) => {
 
@@ -74,23 +79,31 @@ const observer = new IntersectionObserver((entries) => {
          
         if(entry.isIntersecting) {
             entry.target.classList.add("active");
+            observer.unobserve(entry.target);
         }
+
     });
 }, {
     threshold: 0.15
 });  
 
-revealElements.forEach(element, index => {
+revealElements.forEach(element => {
 
     element.classList.add("reveal");
-
-    if (element.classList.contains("project")) {
-        element.style.setProperty(
-            "--delay",
-            `${index * 0.15}s`
-        );
-    }
     observer.observe(element);
+
+});
+
+projectCards.forEach((project, index) => {
+
+    project.classList.add("reveal");
+
+    project.style.setProperty(
+        "--delay",
+        `${index * observer.15}s`
+    );
+
+    observer.observe(project);
 
 });
 
