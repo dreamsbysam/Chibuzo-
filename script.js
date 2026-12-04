@@ -65,6 +65,27 @@ themeToggle.addEventListener("click", function() {
 
 });
 
+const revealElements = document.querySelectorAll(".project");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+         
+        if(entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.15
+});  
+
+revealElements.forEach(element => {
+
+    element.classList.add("reveal");
+    observer.observe(element);
+
+});
+
 
 /*const videos = document.querySelectorAll(".preview-video");
 
