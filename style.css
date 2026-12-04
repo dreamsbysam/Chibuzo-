@@ -63,7 +63,7 @@ body{
 }
 
 .navbar nav {
-    display: none;
+    display: flex;
     flex-direction: column;
     position: absolute;
     top: 75px;
@@ -77,6 +77,16 @@ body{
     border-radius: 12px;
 
     z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-15px);
+
+    transition: 
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0s linear 0.35s;
 }
 
 .navbar nav a {
@@ -96,9 +106,15 @@ body{
 }
 
 .navbar nav.active {
-    display: flex;
-    flex-direction: column;
-    animation: menuSlide 0.25s ease forwards;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+
+    transition: 
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0s;
 }
 
 .header-actions {
@@ -107,17 +123,7 @@ body{
     gap: 25px;
 }
 
-@keyframes menuSlide {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 .work {
     padding: 100px 7%;
