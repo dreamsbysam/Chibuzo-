@@ -243,6 +243,10 @@ footer a {
     transform: translateY(0);
 }
 
+.project.reveal {
+    transition-delay: var(--delay, 0s);
+}
+
 
 
 

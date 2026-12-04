@@ -65,6 +65,7 @@ themeToggle.addEventListener("click", function() {
 
 });
 
+
 const revealElements = document.querySelectorAll("section, .project, .logo, .navbar nav");
 
 const observer = new IntersectionObserver((entries) => {
@@ -79,9 +80,16 @@ const observer = new IntersectionObserver((entries) => {
     threshold: 0.15
 });  
 
-revealElements.forEach(element => {
+revealElements.forEach(element, index => {
 
     element.classList.add("reveal");
+
+    if (element.classList.contains("project")) {
+        element.style.setProperty(
+            "--delay",
+            `${index * 0.15}s`
+        );
+    }
     observer.observe(element);
 
 });
