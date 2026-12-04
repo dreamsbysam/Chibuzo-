@@ -65,7 +65,7 @@ themeToggle.addEventListener("click", function() {
 
 });
 
-const revealElements = document.querySelectorAll(".project");
+const revealElements = document.querySelectorAll("section, .project, .logo, .navbar nav");
 
 const observer = new IntersectionObserver((entries) => {
 
