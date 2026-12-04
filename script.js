@@ -5,6 +5,24 @@ hamburger.addEventListener("click", function() {
 
     nav.classList.toggle("active");
 
+    hamburger.classList.toggle("active");
+
+    const isOpen = hamburger.classList.contains("active");
+
+    hamburger.setAttribute("aria-expanded", isOpen);
+
+});
+
+document.addEventListener("click", function(event){
+    if (!hamburger.contains(event.target) &&
+        !nav.contains(event.target)) {
+
+            nav.classList.remove("active");
+            hamburger.classList.remove("active");
+
+            hamburger.setAttribute("aria-expanded", "false");
+
+        }
 });
 
 document.addEventListener("click", function(event) {
