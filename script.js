@@ -1,27 +1,24 @@
 const hamburger  = document.getElementById("hamburger");
 const nav = document.querySelector(".navbar nav");
+console.log(nav.classList.contains("active"));
 
-hamburger.addEventListener("click", function() {
+hamburger.addEventListener("click", function(event) {
+    event.stopPropagation();
+    
+    const isOpen = nav.classList.toggle("active");
 
-    nav.classList.toggle("active");
-
-    hamburger.classList.toggle("active");
-
-    const isOpen = hamburger.classList.contains("active");
-
+    hamburger.classList.toggle("active", isOpen);
     hamburger.setAttribute("aria-expanded", isOpen);
 
 });
 
 document.addEventListener("click", function(event){
-    if (!hamburger.contains(event.target) &&
-        !nav.contains(event.target)) {
+    if (!nav.contains(event.target) &&
+        !hamburger.contains(event.target)) {
 
             nav.classList.remove("active");
             hamburger.classList.remove("active");
-
             hamburger.setAttribute("aria-expanded", "false");
-
         }
 });
 

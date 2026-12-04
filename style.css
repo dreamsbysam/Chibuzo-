@@ -63,7 +63,7 @@ body{
 }
 
 .navbar nav {
-    display: flex;
+    display: none;
     flex-direction: column;
     position: absolute;
     top: 75px;
@@ -78,7 +78,7 @@ body{
 
     z-index: 1000;
 
-    opacity: 0;
+    /*opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-15px);
@@ -86,7 +86,7 @@ body{
     transition: 
         opacity 0.35s ease,
         transform 0.35s ease,
-        visibility 0s linear 0.35s;
+        visibility 0s linear 0.35s;*/
 }
 
 .navbar nav a {
@@ -106,7 +106,9 @@ body{
 }
 
 .navbar nav.active {
-    opacity: 1;
+    display: flex;
+    animation: menuSlide 0.35s ease forwards;
+    /*opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
@@ -114,7 +116,18 @@ body{
     transition: 
         opacity 0.35s ease,
         transform 0.35s ease,
-        visibility 0s;
+        visibility 0s;*/
+}
+
+@keyframes menuSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .header-actions {
@@ -122,7 +135,6 @@ body{
     align-items: center;
     gap: 25px;
 }
-
 
 
 .work {
@@ -278,41 +290,9 @@ footer a {
     }
 
     .navbar nav{
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 75px;
     right: 5%;
-    width: 220px;
-    padding: 25px;
-    gap: 25px;
-
     background: #171717;
     border: 1px solid #333;
-    border-radius: 12px;
-
-    z-index: 1000;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-15px);
-
-    transition: opacity 0.3s ease,
-                transform 0.3s ease,
-                visibility 0s linear 0.35s;
-    }
-
-    .navbar nav.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-        pointer-events: auto;
-
-        transition: 
-            opacity 0.35s ease,
-            transform 0.35s ease,
-            visibility 0s;
     }
 
     .navbar nav a {
@@ -324,13 +304,7 @@ footer a {
         transform: translateX(4px);
     }
 
-    nav {
-        gap: 12px;
-    }
 
-    nav a {
-        font-size: 10px;
-    }
 
     .hero {
         padding: 70px 5% 40px;
@@ -513,3 +487,4 @@ body.light-theme .theme-toggle {
 .contact-button a{
     text-decoration: none;
 }
+
