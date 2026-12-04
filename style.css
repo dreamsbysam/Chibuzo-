@@ -265,7 +265,7 @@ footer a {
     transition-delay: var(--delay, 0s);
 }
 
-/* project card animation */
+/* project card animation 
 .project {
     transition: transform 0.3s ease;
     -webkit-tap-highlight-color: transparent;
@@ -277,7 +277,7 @@ footer a {
 
 .project:active {
     transition-delay: 0s;
-}
+}*/
 
 
 
