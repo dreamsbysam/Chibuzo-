@@ -82,11 +82,13 @@ themeToggle.addEventListener("click", function() {
 
 
 const revealElements = document.querySelectorAll(
-    "section, .logo, .navbar nav");
+    ".section-heading, .about-image, .about-text, .contact, footer");
 
 const projectCards = document.querySelectorAll(
     ".project-grid .project"
 );
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const observer = new IntersectionObserver((entries) => {
 
@@ -99,8 +101,9 @@ const observer = new IntersectionObserver((entries) => {
 
     });
 }, {
-    threshold: 0.15
-});  
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+});
 
 revealElements.forEach(element => {
 
@@ -115,12 +118,35 @@ projectCards.forEach((project, index) => {
 
     project.style.setProperty(
         "--delay",
-        `${index * 0.15}s`
+        `${index * 0.12}s`
     );
 
     observer.observe(project);
 
 });
+
+if (reduceMotion) {
+    document.querySelectorAll(".reveal").forEach(element => element.classList.add("active"));
+} else {
+    const progressBar = document.querySelector(".scroll-progress");
+    let progressTicking = false;
+
+    const updateScrollProgress = () => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        progressTicking = false;
+    };
+
+    window.addEventListener("scroll", () => {
+        if (!progressTicking) {
+            window.requestAnimationFrame(updateScrollProgress);
+            progressTicking = true;
+        }
+    }, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+}
 
 
 /*const videos = document.querySelectorAll(".preview-video");
