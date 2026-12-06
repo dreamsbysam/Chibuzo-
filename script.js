@@ -40,6 +40,28 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     });
 });
 
+if (document.documentElement.classList.contains("intro-active")) {
+    const introSkip = document.getElementById("intro-skip");
+    const finishIntro = () => {
+        if (!document.documentElement.classList.contains("intro-active")) return;
+        window.clearTimeout(introTimeout);
+        document.documentElement.classList.remove("intro-active");
+        document.documentElement.classList.add("intro-finished");
+        document.removeEventListener("keydown", handleIntroKeydown);
+        if (document.activeElement === introSkip) {
+            document.querySelector(".logo")?.focus({ preventScroll: true });
+        }
+    };
+
+    const handleIntroKeydown = event => {
+        if (event.key === "Escape") finishIntro();
+    };
+
+    const introTimeout = window.setTimeout(finishIntro, 1350);
+    introSkip.addEventListener("click", finishIntro);
+    document.addEventListener("keydown", handleIntroKeydown);
+}
+
 const videos = document.querySelectorAll(".preview-video");
 
 videos.forEach(video => {

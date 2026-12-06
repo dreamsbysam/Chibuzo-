@@ -45,6 +45,109 @@ body{
     transition: background-color 0.45s ease, color 0.45s ease;
 }
 
+html.intro-active,
+html.intro-active body {
+    overflow: hidden;
+}
+
+.intro-curtain {
+    display: none;
+}
+
+html.intro-active .intro-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+html.intro-seen .intro-curtain,
+html.intro-finished .intro-curtain {
+    display: none;
+}
+
+.curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.1%;
+    background: var(--bg-color);
+    will-change: transform;
+    animation: curtainOpen 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.16s both;
+}
+
+.curtain-panel-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.curtain-panel-right {
+    right: 0;
+    animation-name: curtainOpenRight;
+    transform-origin: right center;
+}
+
+.curtain-mark {
+    position: relative;
+    z-index: 1;
+    color: var(--accent-color);
+    font-family: 'Londrina Solid', cursive;
+    font-size: clamp(5rem, 15vw, 10rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    animation: curtainMark 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.intro-skip {
+    position: absolute;
+    z-index: 2;
+    top: max(24px, env(safe-area-inset-top));
+    right: max(7%, env(safe-area-inset-right));
+    padding: 10px 0 10px 12px;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: skipFadeIn 0.3s ease 0.25s both;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+    color: #fff;
+}
+
+.intro-skip:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 5px;
+}
+
+@keyframes curtainOpen {
+    to { transform: translateX(-101%); }
+}
+
+@keyframes curtainOpenRight {
+    to { transform: translateX(101%); }
+}
+
+@keyframes curtainMark {
+    0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+    18% { opacity: 1; transform: translateY(0) scale(1); }
+    58% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-8px) scale(1.02); }
+}
+
+@keyframes skipFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 .scroll-progress {
     position: fixed;
     inset: 0 auto auto 0;
@@ -595,6 +698,12 @@ footer a:hover {
         opacity: 1;
         transform: none;
         filter: none;
+    }
+
+    .curtain-panel,
+    .curtain-mark,
+    .intro-skip {
+        animation: none !important;
     }
 }
    

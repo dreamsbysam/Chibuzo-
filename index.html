@@ -5,6 +5,19 @@
     <meta name="description" content="Portfolio Website of Chibu-uzo Siwobi">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        const reduceIntroMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+            if (reduceIntroMotion || sessionStorage.getItem("chibz-intro-played")) {
+                document.documentElement.classList.add("intro-seen");
+            } else {
+                sessionStorage.setItem("chibz-intro-played", "true");
+                document.documentElement.classList.add("intro-active");
+            }
+        } catch {
+            document.documentElement.classList.add(reduceIntroMotion ? "intro-seen" : "intro-active");
+        }
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +32,12 @@
 </head>
 <body>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="intro-curtain" id="intro-curtain" role="group" aria-label="CHIBZ Visuals introduction">
+        <div class="curtain-panel curtain-panel-left" aria-hidden="true"></div>
+        <div class="curtain-panel curtain-panel-right" aria-hidden="true"></div>
+        <p class="curtain-mark" aria-hidden="true">CHIBZ</p>
+        <button class="intro-skip" id="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+    </div>
     <header class="navbar">
         <a href = "#work" class="logo">CHIBZ</a>
 
