@@ -57,7 +57,7 @@ if (document.documentElement.classList.contains("intro-active")) {
         if (event.key === "Escape") finishIntro();
     };
 
-    const introTimeout = window.setTimeout(finishIntro, 1350);
+    const introTimeout = window.setTimeout(finishIntro, 2350);
     introSkip.addEventListener("click", finishIntro);
     document.addEventListener("keydown", handleIntroKeydown);
 }

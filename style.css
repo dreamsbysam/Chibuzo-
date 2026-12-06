@@ -76,7 +76,7 @@ html.intro-finished .intro-curtain {
     width: 50.1%;
     background: var(--bg-color);
     will-change: transform;
-    animation: curtainOpen 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.16s both;
+    animation: curtainOpen 1.8s cubic-bezier(0.76, 0, 0.24, 1) 0.25s both;
 }
 
 .curtain-panel-left {
@@ -98,7 +98,7 @@ html.intro-finished .intro-curtain {
     font-size: clamp(5rem, 15vw, 10rem);
     letter-spacing: -0.04em;
     line-height: 1;
-    animation: curtainMark 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: curtainMark 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .intro-skip {
@@ -139,7 +139,7 @@ html.intro-finished .intro-curtain {
 @keyframes curtainMark {
     0% { opacity: 0; transform: translateY(14px) scale(0.97); }
     18% { opacity: 1; transform: translateY(0) scale(1); }
-    58% { opacity: 1; transform: translateY(0) scale(1); }
+    64% { opacity: 1; transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(-8px) scale(1.02); }
 }
 
