@@ -16,6 +16,7 @@
     --about-text: #f0f0f0;
     --border-color: #333333;
     --name-color: maroon;
+    --ambient-rgb: 197, 164, 109;
 }
 
 /* light theme */
@@ -30,6 +31,7 @@ body.light-theme {
     --about-text: #333333;
     --border-color: #dddddd;
     --name-color: maroon;
+    --ambient-rgb: 139, 69, 19;
 }
 
 html{
@@ -154,6 +156,51 @@ body{
 
 .work {
     padding: 100px 7%;
+    position: relative;
+    isolation: isolate;
+}
+
+.work::before,
+.work::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: clamp(18rem, 38vw, 34rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(58px);
+    opacity: 0.8;
+}
+
+.work::before {
+    top: -8rem;
+    left: -12rem;
+    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.19), rgba(var(--ambient-rgb), 0.07) 38%, transparent 70%);
+    animation: projectGlowDrift 26s ease-in-out infinite alternate;
+}
+
+.work::after {
+    right: -12rem;
+    bottom: -5rem;
+    width: clamp(16rem, 32vw, 28rem);
+    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.15), rgba(var(--ambient-rgb), 0.05) 40%, transparent 70%);
+    animation: projectGlowDriftReverse 32s ease-in-out infinite alternate;
+}
+
+.work > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes projectGlowDrift {
+    from { transform: translate3d(0, 0, 0) scale(0.92); }
+    to { transform: translate3d(7vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes projectGlowDriftReverse {
+    from { transform: translate3d(0, 0, 0) scale(1.04); }
+    to { transform: translate3d(-6vw, -5vh, 0) scale(0.9); }
 }
 
 .section-heading {
@@ -482,6 +529,12 @@ footer a:hover {
 
     .work {
         padding: 70px 5%;
+    }
+
+    .work::before,
+    .work::after {
+        filter: blur(42px);
+        opacity: 0.58;
     }
 
     .project-grid {
