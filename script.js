@@ -40,20 +40,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     });
 });
 
-const videos = document.querySelectorAll(".preview-video");
-
-videos.forEach(video => {
-
-    video.addEventListener("mouseenter", function() {
-            video.play();
-    });
-
-    video.addEventListener("mouseleave", function() {
-        video.pause();
-        video.currentTime = 0;
-    });
-});
-
 const themeToggle = document.getElementById("theme-toggle");
 
 // get the saved theme
