@@ -174,17 +174,17 @@ body{
 }
 
 .work::before {
-    top: 3rem;
-    left: -5rem;
-    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.3), rgba(var(--ambient-rgb), 0.12) 38%, transparent 70%);
+    top: -7rem;
+    left: -2rem;
+    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.42), rgba(var(--ambient-rgb), 0.16) 38%, transparent 70%);
     animation: projectGlowDrift 26s ease-in-out infinite alternate;
 }
 
 .work::after {
-    right: -3rem;
-    bottom: 6rem;
+    right: calc(50% - 8rem);
+    bottom: 15rem;
     width: clamp(16rem, 32vw, 28rem);
-    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.24), rgba(var(--ambient-rgb), 0.1) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--ambient-rgb), 0.32), rgba(var(--ambient-rgb), 0.13) 40%, transparent 70%);
     animation: projectGlowDriftReverse 32s ease-in-out infinite alternate;
 }
 
@@ -534,7 +534,12 @@ footer a:hover {
     .work::before,
     .work::after {
         filter: blur(42px);
-        opacity: 0.58;
+        opacity: 0.78;
+    }
+
+    .work::after {
+        right: calc(50% - 8rem);
+        bottom: calc(50% - 6rem);
     }
 
     .project-grid {
