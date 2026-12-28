@@ -1,42 +1,39 @@
-const hamburger  = document.getElementById("hamburger");
+const hamburger = document.getElementById("hamburger");
 const nav = document.querySelector(".navbar nav");
-console.log(nav.classList.contains("active"));
+const reduceMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const setNavigationOpen = isOpen => {
+    nav.classList.toggle("active", isOpen);
+    hamburger.classList.toggle("active", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    hamburger.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+};
 
 hamburger.addEventListener("click", function(event) {
     event.stopPropagation();
     
-    const isOpen = nav.classList.toggle("active");
-
-    hamburger.classList.toggle("active", isOpen);
-    hamburger.setAttribute("aria-expanded", isOpen);
-
+    setNavigationOpen(!nav.classList.contains("active"));
 });
 
 document.addEventListener("click", function(event){
     if (!nav.contains(event.target) &&
         !hamburger.contains(event.target)) {
-
-            nav.classList.remove("active");
-            hamburger.classList.remove("active");
-            hamburger.setAttribute("aria-expanded", "false");
-        }
+        setNavigationOpen(false);
+    }
 });
 
-document.addEventListener("click", function(event) {
-    if (!hamburger.contains(event.target) && !nav.contains(event.target)) {
-        nav.classList.remove("active");
-    }
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setNavigationOpen(false);
 });
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", function(e) {
-        e.preventDefault();
-
         const section = document.querySelector(this.getAttribute("href"));
+        if (!section) return;
 
-        section.scrollIntoView({
-            behavior: "smooth"
-        });
+        e.preventDefault();
+        section.scrollIntoView({ behavior: reduceMotionPreference ? "auto" : "smooth" });
+        setNavigationOpen(false);
     });
 });
 
@@ -108,7 +105,7 @@ const projectCards = document.querySelectorAll(
     ".project-grid .project"
 );
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = reduceMotionPreference;
 
 const observer = new IntersectionObserver((entries) => {
 
